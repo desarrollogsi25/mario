@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mario Multiplayer Adventure</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <!-- ========= LOBBY SCREEN ========= -->
+    <div id="lobby">
+        <div class="lobby-container">
+            <h1 class="lobby-title">MARIO<br><span class="subtitle">MULTIPLAYER</span></h1>
+
+            <div class="lobby-field">
+                <label for="player-name">TU NOMBRE</label>
+                <input type="text" id="player-name" maxlength="10" placeholder="Player1" value="Player1">
+            </div>
+
+            <div class="lobby-field">
+                <label for="room-code">CÓDIGO DE SALA</label>
+                <input type="text" id="room-code" maxlength="6" placeholder="ABC123" value="SALA1">
+            </div>
+
+            <label class="lobby-label">ELIGE PERSONAJE</label>
+            <div id="character-select">
+                <div class="char-card selected" data-char="mario">
+                    <div class="char-preview" style="background-color: #e74c3c;"></div>
+                    <span>Mario</span>
+                </div>
+                <div class="char-card" data-char="luigi">
+                    <div class="char-preview" style="background-color: #27ae60;"></div>
+                    <span>Luigi</span>
+                </div>
+                <div class="char-card" data-char="yoshi">
+                    <div class="char-preview" style="background-color: #2ecc71;"></div>
+                    <span>Yoshi</span>
+                </div>
+                <div class="char-card" data-char="peach">
+                    <div class="char-preview" style="background-color: #ff69b4;"></div>
+                    <span>Peach</span>
+                </div>
+                <div class="char-card" data-char="toad">
+                    <div class="char-preview" style="background-color: #3498db;"></div>
+                    <span>Toad</span>
+                </div>
+            </div>
+
+            <button id="join-btn">UNIRSE A LA SALA</button>
+            <p id="lobby-error" class="error-text"></p>
+
+            <div id="players-waiting" class="hidden">
+                <h3>JUGADORES EN SALA:</h3>
+                <ul id="player-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========= GAME SCREEN ========= -->
+    <div id="game-container" class="hidden">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-layer">
+            <div class="hud-item hud-hearts" id="hearts-container">
+                <span class="heart full"></span>
+                <span class="heart full"></span>
+                <span class="heart full"></span>
+            </div>
+            <div class="hud-item">MARIO<br><span id="score">000000</span></div>
+            <div class="hud-item">COINS<br><span id="coins">x00</span></div>
+            <div class="hud-item">WORLD<br>1-1</div>
+            <div class="hud-item">TIME<br><span id="timer">400</span></div>
+        </div>
+        <div id="overlay" class="hidden">
+            <h1 id="overlay-text">GAME OVER</h1>
+            <button id="restart-btn">Volver al Lobby</button>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

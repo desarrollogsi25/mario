@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mario Element Glossary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #f1c40f;
+            text-shadow: 2px 2px #e74c3c;
+            font-size: 3em;
+            font-family: 'Press Start 2P', monospace;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            background: #34495e;
+            border: 3px solid #e74c3c;
+            border-radius: 10px;
+            width: 300px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            border-color: #f39c12;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid #7f8c8d;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .sprite-preview {
+            width: 64px;
+            height: 64px;
+            background-color: #87CEEB;
+            /* Sky blue */
+            border-radius: 5px;
+            image-rendering: auto;
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
+        }
+
+        .card-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #f1c40f;
+        }
+
+        .rules {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .rules strong {
+            color: #2ecc71;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Mario Game Glossary</h1>
+    <p style="text-align: center; font-size: 1.2em; margin-bottom: 40px;">Aquí están todos los personajes, enemigos y
+        objetos con sus reglas de juego.</p>
+
+    <div class="container" id="glossary"></div>
+
+    <script type="module">
+        import { SPRITES } from '/src/sprites.js';
+
+        const glossaryData = [
+            {
+                name: "Mario & Luigi",
+                sprite: "mario_run_2",
+                description: "Los héroes principales. <br><br><strong>Reglas:</strong> Pueden saltar sobre enemigos terrestres (Goombas y Koopas) para derrotarlos. Si tocan un enemigo de lado, pierden un corazón o su poder activo. Pierden instantáneamente si caen al vacío o tocan trampas mortales."
+            },
+            {
+                name: "Peach, Toad & Yoshi",
+                sprite: "peach",
+                description: "Compañeros desbloqueables. <br><br><strong>Reglas:</strong> Tienen las mismas habilidades básicas que Mario. Entran en partida seleccionándolos en el lobby y su apariencia cambia drásticamente cuando consumen hongos o flores."
+            },
+            {
+                name: "Goomba",
+                sprite: "goomba_1",
+                description: "El Enemigo Hongo. <br><br><strong>Reglas:</strong> Camina en línea recta y rebota en las paredes. Mátalo saltando encima de su cabeza. Si te toca por los lados, recibes daño. Es lento pero peligroso en masa."
+            },
+            {
+                name: "Koopa Troopa (Verde)",
+                sprite: "koopa_1",
+                description: "La tortuga terrestre. <br><br><strong>Reglas:</strong> Deambulan libremente. Si saltas sobre uno, se esconde en su caparazón. CUIDADO: Si pateas el caparazón, saldrá disparado destruyendo enemigos, ¡pero puede rebotar y lastimar al jugador!"
+            },
+            {
+                name: "Hongo Crecimiento (Mushroom)",
+                sprite: "mushroom",
+                description: "Objeto de Salud. <br><br><strong>Reglas:</strong> Aparecen al golpear los bloques sorpresa (?). Rebotan y escapan. Si lo agarras, tu personaje crece (isBig=true), dándote una segunda oportunidad de sobrevivir golpes."
+            },
+            {
+                name: "Flor de Fuego (Fire Flower)",
+                sprite: "flower",
+                description: "Arma Mágica. <br><br><strong>Reglas:</strong> Aparece en los bloques (?). Transforma al jugador para que pueda proyectar bolas de fuego (isFire=true). Presiona X o S para disparar. Ideal para limpiar enemigos a distancia."
+            },
+            {
+                name: "Estrella de Poder (Star)",
+                sprite: "star",
+                description: "Poder Infinito. <br><br><strong>Reglas:</strong> Otorga invulnerabilidad total durante 10 segundos. Al tocar a cualquier enemigo, este morirá al instante. Sabrás que estás bajo sus efectos por el parpadeo de arcoíris."
+            },
+            {
+                name: "Tuberías (Pipes)",
+                sprite: "pipe_top_left",
+                description: "Arquitectura Clásica. <br><br><strong>Reglas:</strong> Son bloques sólidos que bloquean tu paso. Algunos enemigos pueden rebotar en ellos. A veces albergan sorpresas o sirven como base decorativa."
+            },
+            {
+                name: "Trampa de Pinchos (Suelo)",
+                sprite: "spike",
+                description: "Letal. <br><br><strong>Reglas:</strong> Suelo cubierto de espinas a lo largo del mapa. A diferencia de un foso sin fondo, los pinchos te quitan vidas como los enemigos. ¡Saltarlos es obligatorio!"
+            }
+        ];
+
+        const container = document.getElementById('glossary');
+
+        const imgs = {
+            sprites: new Image(),
+            enemies: new Image(),
+            tiles: new Image(),
+            characters: new Image()
+        };
+        imgs.sprites.src = '/img/sprites.png';
+        imgs.enemies.src = '/img/enemies.png';
+        imgs.tiles.src = '/img/tiles.png';
+        imgs.characters.src = '/img/characters.gif';
+
+        Promise.all([
+            new Promise(r => { imgs.sprites.onload = r; imgs.sprites.onerror = r; }),
+            new Promise(r => { imgs.enemies.onload = r; imgs.enemies.onerror = r; }),
+            new Promise(r => { imgs.tiles.onload = r; imgs.tiles.onerror = r; }),
+            new Promise(r => { imgs.characters.onload = r; imgs.characters.onerror = r; })
+        ]).then(() => {
+            glossaryData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const spriteDef = SPRITES[item.sprite];
+
+                card.innerHTML = \`
+                    <div class="card-header">
+                        <canvas id="canvas-\${item.sprite}" class="sprite-preview" width="64" height="64"></canvas>
+                        <div class="card-title">\${item.name}</div>
+                    </div>
+                    <div class="rules">\${item.description}</div>
+                \`;
+                container.appendChild(card);
+
+                if (spriteDef) {
+                    const canvas = card.querySelector(\`#canvas-\${item.sprite}\`);
+                    const ctx = canvas.getContext('2d');
+                    ctx.imageSmoothingEnabled = false; // keep it pixelated
+
+                    const img = imgs[spriteDef.image];
+                    const [sx, sy, sw, sh] = spriteDef.rect;
+                    
+                    // Center the sprite inside the 64x64 preview box
+                    const scale = Math.min(64 / sw, 64 / sh) * 0.8; 
+                    const dstW = sw * scale;
+                    const dstH = sh * scale;
+                    const dx = (64 - dstW) / 2;
+                    const dy = (64 - dstH) / 2;
+
+                    try {
+                        ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dstW, dstH);
+                    } catch(e) { console.error('Error drawing', item.sprite, e); }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
